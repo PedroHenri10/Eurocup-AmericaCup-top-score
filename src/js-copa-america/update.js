@@ -3,6 +3,10 @@ import { updateLanguage } from './language.js';
 
 function updatePage(){
     updateLanguage();
+    const columnLabels = Array.from(
+      document.querySelectorAll(".title-header th"),
+      header => header.textContent
+    );
     logoeuro.src = `src/img/logocopaamerica${SelectedYear}.png`;
     logocampeao.src = `src/img/logocampeaocopa${SelectedYear}.png`;
     faviconLink.href = `src/icones/iconecopaamerica${SelectedYear}.png`;
@@ -53,6 +57,10 @@ function updatePage(){
           row.appendChild(goalsCell);
           row.appendChild(assistsCell);
           row.appendChild(gamesCell);
+
+          Array.from(row.cells).forEach((cell, cellIndex) => {
+            cell.dataset.label = columnLabels[cellIndex];
+          });
   
           tablebody.appendChild(row);
       
