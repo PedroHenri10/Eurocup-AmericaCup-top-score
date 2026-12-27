@@ -1,4 +1,4 @@
-import { yearSelected, SelectedYear, selectedLanguage } from './index.js';
+import { yearSelected, SelectedYear, selectedLanguage, languageSelect } from './index.js';
 import { updateLanguage } from './language.js';
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -6,19 +6,35 @@ document.addEventListener("DOMContentLoaded", () => {
   const divGames = document.querySelector('.divGames');
   const modal = document.getElementById('modal-champion');
   const closeModal = document.querySelector('.close');
+  let campaignRenderId = 0;
+  let confettiAnimationFrame;
+
+  function cancelCampaignRender() {
+  campaignRenderId += 1;
+  if (confettiAnimationFrame !== undefined) {
+    cancelAnimationFrame(confettiAnimationFrame);
+    confettiAnimationFrame = undefined;
+  }
+  const existingCanvas = document.getElementById('confetti-canvas');
+  if (existingCanvas) existingCanvas.remove();
+  }
 
   function fetchCampaignData(selectedYear, selectedLanguage) {
+  cancelCampaignRender();
+  const renderId = campaignRenderId;
   divGames.innerHTML = '';
 
   fetch("campaign.json")
     .then(response => response.json())
     .then(data => {
-      const edition = data.competitions[0].editions.find(edition => edition.year === SelectedYear);
+      if (renderId !== campaignRenderId) return;
+      const edition = data.competitions[0].editions.find(edition => edition.year === selectedYear);
       const campanha = edition.campaign;
       const cores = edition.colors;
 
       campanha.forEach((campaign, index) => {
         setTimeout(() => {
+          if (renderId !== campaignRenderId) return;
           let boxgame = document.createElement('div');
           const isLast = index === campanha.length - 1;
           boxgame.classList.add(isLast ? 'card-ultimo' : 'card-animado');
@@ -64,7 +80,9 @@ document.addEventListener("DOMContentLoaded", () => {
           }
 
           setTimeout(() => {
-            boxgame.classList.add('animacao-iniciada');
+            if (renderId === campaignRenderId) {
+              boxgame.classList.add('animacao-iniciada');
+            }
           }, 500);
 
           divGames.appendChild(boxgame);
@@ -76,6 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
           if (isLast) {
             setTimeout(() => {
+              if (renderId !== campaignRenderId) return;
               const canvas = document.createElement('canvas');
               canvas.id = 'confetti-canvas';
               canvas.style.position = 'absolute';
@@ -96,6 +115,10 @@ document.addEventListener("DOMContentLoaded", () => {
               const end = Date.now() + duration;
 
               (function frame() {
+                if (renderId !== campaignRenderId) {
+                  canvas.remove();
+                  return;
+                }
                 myConfetti({
                   particleCount: 7,
                   angle: 60,
@@ -110,9 +133,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
 
                 if (Date.now() < end) {
-                  requestAnimationFrame(frame);
+                  confettiAnimationFrame = requestAnimationFrame(frame);
                 } else {
                   canvas.remove();
+                  confettiAnimationFrame = undefined;
                 }
               })();
             }, 1000);
@@ -129,13 +153,21 @@ document.addEventListener("DOMContentLoaded", () => {
     fetchCampaignData(SelectedYear, selectedLanguage);
   });
 
+  languageSelect.addEventListener("change", () => {
+    if (modal.open) {
+      fetchCampaignData(SelectedYear, languageSelect.value);
+    }
+  });
+
   closeModal.addEventListener("click", () => {
+    cancelCampaignRender();
     modal.close();
     divGames.innerHTML = "";
   });
 
   modal.addEventListener("click", (event) => {
       if (event.target === modal) {
+        cancelCampaignRender();
         modal.close();
         divGames.innerHTML = "";
       }
