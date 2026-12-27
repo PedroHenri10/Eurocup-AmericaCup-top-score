@@ -2,6 +2,10 @@
 
 Aplicação web estática para consultar os artilheiros de diferentes edições da Eurocopa e da Copa América. A interface é responsiva, permite alternar entre português e inglês e exibe a campanha da seleção campeã.
 
+## Acesso online
+
+Acesse o site publicado: [pedrohenri10.github.io/Eurocup-AmericaCup-top-score](https://pedrohenri10.github.io/Eurocup-AmericaCup-top-score/).
+
 ## Como executar
 
 O projeto não precisa de instalação de dependências nem de etapa de build. Como a aplicação carrega módulos JavaScript e arquivos JSON, execute-a por um servidor HTTP local em vez de abrir os arquivos diretamente.
@@ -34,3 +38,11 @@ Ao adicionar ou alterar uma edição, mantenha o ano correspondente nas opções
 ## Tecnologias
 
 HTML, CSS e JavaScript com módulos ES. Google Fonts e a biblioteca de confetes são carregados de serviços externos; alguns recursos visuais dependem de conexão com a internet.
+
+## Autor: Pedro Henrique
+
+Projeto criado para portfólio e prática de desenvolvimento Front-end.
+
+📧 Contato: [dinhonoliver@gmail.com]
+
+🌐 Linkedin:  https://www.linkedin.com/in/p-henrique-nunes
