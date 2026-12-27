@@ -32,7 +32,6 @@ yearSelected.addEventListener("change", () =>
 languageSelect.addEventListener("change", () =>{
   selectedLanguage = languageSelect.value;
   updateLanguage();
-  fetchCampaignData(SelectedYear, selectedLanguage);
   updatePage();
 });
 
